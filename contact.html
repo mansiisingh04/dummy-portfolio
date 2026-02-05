@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Us | E-Com</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* CONTACT PAGE STYLES */
+
+    .contact-container {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 30px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    .contact-container h2 {
+      text-align: center;
+      color: #ff2d55;
+      margin-bottom: 20px;
+    }
+
+    .contact-container input,
+    .contact-container textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .contact-container button {
+      width: 100%;
+      padding: 12px;
+      background: #ff2d55;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .contact-container button:hover {
+      background: #e0264c;
+    }
+
+    .success-message {
+      display: none;
+      margin-top: 20px;
+      text-align: center;
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ===== HEADER (SAME AS HOME) ===== -->
+<header class="header">
+  <h2>E-Com</h2>
+
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="cart.html">
+      Cart (<span id="cart-count">0</span>)
+    </a>
+  </nav>
+</header>
+
+<!-- ===== CONTACT FORM ===== -->
+<div class="contact-container">
+  <h2>Contact Us</h2>
+
+  <form id="contactForm">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="email" id="email" placeholder="Your Email" required>
+    <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+
+    <button type="submit">Send Message</button>
+  </form>
+
+  <div class="success-message" id="successMsg">
+    ✅ Thank you! Your message has been sent.
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p style="text-align:center; padding:15px;">© 2026 E-Com Website</p>
+</footer>
+
+<!-- ===== JS ===== -->
+<script src="js/cart.js"></script>
+
+<script>
+  updateCartCount();
+
+  document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    // simple validation
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const msg = document.getElementById("message").value;
+
+    if (!name || !email || !msg) {
+      alert("Please fill all fields");
+      return;
+    }
+
+    // fake response (no backend)
+    document.getElementById("successMsg").style.display = "block";
+
+    // reset form
+    this.reset();
+  });
+</script>
+
+</body>
+</html>

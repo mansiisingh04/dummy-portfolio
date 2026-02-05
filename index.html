@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>E-Com | Home</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <h2>E-Com</h2>
+
+  <input type="text" id="search" placeholder="Search products...">
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="cart.html">
+      Cart (<span id="cart-count">3</span>)
+    </a>
+  </nav>
+</header>
+
+<h2 class="title">All Products</h2>
+
+<div id="products" class="products-grid"></div>
+
+<script src="js/api.js"></script>
+<script src="js/cart.js"></script>
+
+<script>
+  const container = document.getElementById("products");
+
+  // INSTANT SKELETON OUTPUT
+  container.innerHTML = Array(16).fill(`
+    <div class="product-card">
+      <div class="skeleton"></div>
+    </div>
+  `).join("");
+
+  async function loadProducts() {
+    const products = await getProducts();
+    render(products);
+  }
+
+  function render(products) {
+    container.innerHTML = "";
+
+    products.forEach(p => {
+      const card = document.createElement("div");
+      card.className = "product-card";
+
+      card.innerHTML = `
+        <img
+          src="https://images.weserv.nl/?url=${p.thumbnail}"
+          loading="lazy"
+          width="200"
+          height="180"
+          alt="${p.title}"
+        />
+
+        <h3>${p.title}</h3>
+        <p>₹${p.price}</p>
+
+        <div class="btn-group">
+          <button class="buy-btn" onclick='buyNow({
+  id: ${p.id},
+  title: "${p.title}",
+  price: ${p.price},
+  thumbnail: "${p.thumbnail}"
+})'>
+  Buy Now
+</button>
+
+          <button class="cart-btn"
+            onclick='addToCart(${JSON.stringify(p)})'>
+            Add to Cart
+          </button>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  window.onload = () => {
+    loadProducts();
+    updateCartCount();
+  };
+</script>
+
+</body>
+</html>

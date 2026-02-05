@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About Us | E-Com</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* ABOUT PAGE ONLY STYLES */
+
+    .about-container {
+      padding: 40px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .about-section {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .about-section img {
+      width: 45%;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .about-section img:hover {
+      transform: scale(1.05);
+    }
+
+    .about-text h2 {
+      color: #ff2d55;
+      margin-bottom: 10px;
+    }
+
+    .about-text p {
+      line-height: 1.6;
+      color: #333;
+    }
+
+    .reverse {
+      flex-direction: row-reverse;
+    }
+
+    .mission {
+      background: #fff0f4;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ===== HEADER (SAME AS HOME) ===== -->
+<header class="header">
+  <h2>E-Com</h2>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="cart.html">
+      Cart (<span id="cart-count">0</span>)
+    </a>
+  </nav>
+</header>
+
+<!-- ===== ABOUT CONTENT ===== -->
+<div class="about-container">
+
+  <!-- SECTION 1 -->
+  <div class="about-section">
+    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9" alt="Beauty Products">
+    <div class="about-text">
+      <h2>Who We Are</h2>
+      <p>
+        E-Com is a modern beauty and skincare e-commerce platform inspired by
+        brands like Nykaa. We bring premium makeup and skincare products
+        directly to your doorstep with quality assurance and affordability.
+      </p>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="about-section reverse">
+    <img src="https://images.unsplash.com/photo-1526045612212-70caf35c14df" alt="Skincare">
+    <div class="about-text">
+      <h2>What We Offer</h2>
+      <p>
+        From luxury makeup to everyday skincare essentials, our platform
+        offers carefully curated products suitable for all skin types
+        and beauty needs.
+      </p>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="about-section">
+    <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2" alt="Customer">
+    <div class="about-text">
+      <h2>Why Choose Us</h2>
+      <p>
+        ✔ Trusted brands <br>
+        ✔ Easy returns <br>
+        ✔ Fast delivery <br>
+        ✔ Secure payments <br>
+      </p>
+    </div>
+  </div>
+
+  <!-- MISSION -->
+  <div class="mission">
+    <h2>Our Mission</h2>
+    <p>
+      To empower individuals by making beauty accessible, affordable,
+      and enjoyable for everyone.
+    </p>
+  </div>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p style="text-align:center; padding:15px;">© 2026 E-Com Website</p>
+</footer>
+
+<!-- ===== JS ===== -->
+<script src="js/cart.js"></script>
+<script>
+  updateCartCount();
+</script>
+
+</body>
+</html>

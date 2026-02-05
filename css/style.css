@@ -1,0 +1,91 @@
+body {
+  margin: 0;
+  font-family: Arial;
+}
+
+.header {
+  background: #ff2d55;
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header input {
+  width: 260px;
+  padding: 8px;
+  border: none;
+  border-radius: 4px;
+}
+
+.header a {
+  color: white;
+  margin-left: 18px;
+  text-decoration: none;
+}
+
+.title {
+  text-align: center;
+  margin: 25px 0;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  padding: 20px;
+}
+
+.product-card {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+}
+
+.product-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+/* BUTTONS */
+.btn-group {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+.buy-btn, .cart-btn {
+    flex: 1;                 
+  padding: 10px 0;         
+  font-size: 15px;         
+  font-weight: 600;
+  border-radius: 6px;      
+  cursor: pointer;
+}
+
+.buy-btn {
+  background: #28a745;
+  color: white;
+  border: none;
+  
+}
+
+.cart-btn {
+  background: #ffc107;
+  border: none;
+  cursor: pointer;
+}
+
+/* SKELETON */
+.skeleton {
+  height: 180px;
+  background: linear-gradient(90deg, #eee 25%, #ddd 37%, #eee 63%);
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: 200px 0; }
+}
